@@ -20,7 +20,7 @@ export class HomePage implements OnInit, OnDestroy {
     {
       id: 'home-carousel-image-1',
       imagePath: 'assets/images/carosuelsahome/image1.png',
-      alt: 'Featured perfume carousel image 1',
+      alt: 'Dolce & Gabbana Light Blue perfume bottle',
     },
     {
       id: 'home-carousel-image-2',

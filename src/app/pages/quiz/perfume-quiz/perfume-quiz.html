@@ -9,6 +9,7 @@
         &times;
     </button>
 
+    <div class="quiz-scroll-content">
     @if (!showResult) {
     <p class="question-number">
         {{ currentQuestion.questionNumber }}
@@ -69,11 +70,12 @@
     </div>
     } @else {
     <div class="result-container">
-        <p class="question-number">YOUR SCENT MATCH</p>
-
-        <h1 id="quiz-result-title" class="question-title">
-            {{ dominantRecommendation.perfName }}
-        </h1>
+        <div class="result-heading-row">
+            <p class="question-number">YOUR SCENT MATCH</p>
+            <h1 id="quiz-result-title" class="question-title">
+                {{ dominantRecommendation.perfName }}
+            </h1>
+        </div>
 
         <div class="result-card dominant-result">
             <div class="result-image">
@@ -92,13 +94,15 @@
                 <p>
                     Size: {{ dominantRecommendation.size }}
                 </p>
-                <div class="result-price">
-                    <span>{{ dominantRecommendation.price | currency: 'PHP' }}</span>
-                    <span>{{ dominantRecommendation.originalPrice | currency: 'PHP' }}</span>
+                <div class="result-actions">
+                    <div class="result-price">
+                        <span>{{ dominantRecommendation.price | currency: 'PHP' }}</span>
+                        <span>{{ dominantRecommendation.originalPrice | currency: 'PHP' }}</span>
+                    </div>
+                    <button class="btn add-result-btn" type="button" (click)="addRecommendationToCart(dominantRecommendation)">
+                        ADD TO CART
+                    </button>
                 </div>
-                <button class="btn add-result-btn" type="button" (click)="addRecommendationToCart(dominantRecommendation)">
-                    ADD TO CART
-                </button>
             </div>
         </div>
 
@@ -107,7 +111,7 @@
             <article class="mini-result-card">
                 <img [src]="product.imagePath" [alt]="product.perfName">
                 <div>
-                    <span class="match-badge small">Alternative</span>
+                    <span class="match-badge small">Other</span>
                     <h3>{{ product.perfName }}</h3>
                     <p>{{ product.notes }}</p>
                     <div class="result-price mini">
@@ -133,4 +137,5 @@
         </div>
     </div>
     }
+    </div>
 </div>
