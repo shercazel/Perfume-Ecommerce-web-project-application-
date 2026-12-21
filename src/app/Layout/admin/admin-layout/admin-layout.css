@@ -1,10 +1,10 @@
 .admin-shell {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 176px 1fr;
+  grid-template-columns: 1fr;
   background: #03080f;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 0.875rem;
 }
 
 .admin-sidebar {
@@ -45,13 +45,13 @@
 
 .admin-brand h1 {
   color: #b85cff;
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 
 .admin-brand p,
 .nav-group p {
   color: #b8a8c7;
-  font-size: 9px;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 
@@ -75,7 +75,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 29px;
+  min-height: 44px;
   padding: 7px 10px;
   color: #ffffff;
   text-decoration: none;
@@ -114,7 +114,7 @@
 }
 
 .page-title h2 {
-  font-size: 13px;
+  font-size: 1rem;
 }
 
 .admin-tools {
@@ -128,27 +128,21 @@
   border-radius: 50%;
 }
 
-.admin-tools button {
-  border: 0;
-  background: transparent;
+.admin-user-label {
   color: #ffffff;
-  cursor: pointer;
-  font-size: 11px;
+  font-size: 0.875rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 
-@media (max-width: 1100px) {
+@media (min-width: 1024px) {
   .admin-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: 220px minmax(0, 1fr);
   }
 
   .admin-sidebar {
-    border-right: 0;
-    border-bottom: 1px solid #a728ff;
-  }
-}
-
-@media (max-width: 720px) {
-  .admin-dashboard {
-    padding: 12px;
+    border-right: 1px solid #a728ff;
+    border-bottom: 0;
   }
 }

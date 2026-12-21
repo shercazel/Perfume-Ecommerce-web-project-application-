@@ -1,17 +1,18 @@
 .Main-container {
   width: 100%;
   display: flex;
-  height: auto;
+  min-height: 100vh;
   justify-content: center;
   align-items: center;
+  padding: 2rem 1rem;
 
 }
 
 
 .login-section {
-  margin: 100px 0px 50px 0px;
-  width: 80%;
-  height: 80%;
+  margin: 0;
+  width: min(100% - 2rem, 760px);
+  height: auto;
   background: #1a1230;
   border-radius: 25px;
   overflow: hidden;
@@ -37,7 +38,7 @@
 }
 
 .left-content h1 {
-  font-size: 38px;
+  font-size: clamp(2rem, 7vw, 3.2rem);
   line-height: 1.1;
   margin-bottom: 15px;
   font-weight: 700;
@@ -45,7 +46,7 @@
 }
 
 .left-content p {
-  font-size: 15px;
+  font-size: 1rem;
   color: rgba(255, 255, 255, 0.85);
   max-width: 280px;
 }
@@ -146,12 +147,11 @@
   width: 100%;
   padding: 14px;
   border: none;
-  outline: none;
   border-radius: 10px;
   background: #21183b;
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 14px;
+  font-size: 1rem;
 }
 
 .input-group input::placeholder {
@@ -164,7 +164,12 @@
 }
 
 .form-error {
-  color: #ffffff;
+  color: #fff;
+  background: rgba(220, 38, 73, 0.2);
+  border: 1px solid rgba(255, 138, 155, 0.5);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  line-height: 1.5;
 }
 
 .options {
@@ -176,10 +181,17 @@
 }
 
 .options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
   color: #cbd5e1;
 }
 
 .options a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
   color: #c084fc;
 }
@@ -214,6 +226,9 @@ button:hover {
 }
 
 .signup-text a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
   color: #c084fc;
   font-weight: 500;
@@ -279,14 +294,14 @@ button:hover {
   }
 }
 
-@media (min-width:1200px) {
+@media (min-width: 1024px) {
   .login-section {
     display: flex;
     width: 1200px;
     height: 80vh;
   }
     .left-content h1 {
-    font-size: 50px;
+    font-size: clamp(2.5rem, 4vw, 3.2rem);
   }
 
 

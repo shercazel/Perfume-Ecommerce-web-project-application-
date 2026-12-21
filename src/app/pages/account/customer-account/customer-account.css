@@ -1,7 +1,7 @@
 .account-page {
-    height:a uto;
-    width: 100svw;
-    padding: 10rem 1.5rem 5rem 1.5rem;
+    min-height: 100vh;
+    width: 100%;
+    padding: 8rem 1rem 4rem;
     background:
         radial-gradient(circle at 78% 20%, rgba(229, 0, 233, 0.537), transparent 34%),
         linear-gradient(90deg, #050014 0%, #18002e 55%, #320022 100%);
@@ -15,7 +15,7 @@
     border-radius: 16px;
     background: rgba(0, 0, 0, 0.097);
     backdrop-filter: blur(30px);
-    padding: 1rem;
+    padding: 1.25rem;
 
     overflow: hidden;
 }
@@ -85,7 +85,7 @@
 
 .account-summary span {
     color: rgba(255, 255, 255, 0.58);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
 }
 
@@ -124,13 +124,27 @@
 }
 
 .upload-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
     border: 1px solid rgba(255, 255, 255, 0.22);
     background: rgba(255, 255, 255, 0.08);
     color: white;
 }
 
 .upload-btn input {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.upload-btn:focus-within {
+    outline: 3px solid var(--c2-color);
+    outline-offset: 3px;
 }
 
 .remove-photo-btn {
@@ -187,7 +201,6 @@
 .account-form select:focus {
     border-color: #f2b6ff;
     box-shadow: 0 0 0 3px rgba(187, 87, 255, 0.2);
-    outline: none;
 }
 
 .account-form select:disabled {
@@ -236,10 +249,9 @@
     color: white;
 }
 
-@media (min-width: 728px) {
+@media (min-width: 768px) {
     .account-page {
-        width: 100vw;
-        padding: 10rem 5rem;
+        padding: 9rem 2rem 5rem;
 
     }
 
@@ -249,34 +261,21 @@
 
     .account-header,
     .profile-upload {
-        align-items: flex-start;
-        flex-direction: column;
+        align-items: center;
     }
 }
 
-@media (min-width: 1070px) {
+@media (min-width: 1024px) {
     .account-page {
-        display: inline-block;
         padding-top: 9rem;
     }
 
     .account-shell {
         
-        width: 600px;
-        position: relative;
-        left: 200px;
+        width: min(860px, 100%);
 
     }
 
 
 }
 
-@media (min-width: 1280px) {
-    .account-shell {
-        width: 600px;
-        position: relative;
-        left: 400px;
-        
-    }
-
-}

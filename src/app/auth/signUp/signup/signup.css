@@ -1,9 +1,10 @@
 .Main-container{
   width:100%;
+  max-width:100%;
   display:flex;
   justify-content:center;
   align-items:center;
-  padding:20px;
+  padding:2rem 1rem;
 }
 
 /* =========================
@@ -54,7 +55,7 @@
 }
 
 .left-content h1{
-  font-size:42px;
+  font-size:clamp(2rem, 7vw, 3.2rem);
   line-height:1.1;
   margin-bottom:18px;
   font-weight:700;
@@ -177,9 +178,8 @@
   border:1px solid rgba(255,255,255,0.08);
   background:#211637;
   color:#fff;
-  outline:none;
   transition:0.3s;
-  font-size:14px;
+  font-size:1rem;
 }
 
 .input-group input::placeholder{
@@ -189,6 +189,15 @@
 .input-group input:focus{
   border:1px solid #a855f7;
   box-shadow:0 0 0 4px rgba(168,85,247,0.15);
+}
+
+.form-error {
+  color: #fff;
+  background: rgba(220, 38, 73, 0.2);
+  border: 1px solid rgba(255, 138, 155, 0.5);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  line-height: 1.5;
 }
 
 /* =========================
@@ -232,6 +241,9 @@ button:hover{
 }
 
 .signin-text a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
   color:#c084fc;
   text-decoration:none;
   font-weight:600;
@@ -274,7 +286,7 @@ button:hover{
   }
 
   .left-content h1{
-    font-size:58px;
+    font-size:clamp(2.5rem, 5vw, 3.25rem);
   }
 }
 
@@ -282,10 +294,10 @@ button:hover{
    DESKTOP
 ========================= */
 
-@media(min-width:1200px){
+@media (min-width: 1024px){
 
   .signup-section{
     width:1200px;
-    min-height:850px;
+    min-height:min(850px, calc(100vh - 4rem));
   }
 }

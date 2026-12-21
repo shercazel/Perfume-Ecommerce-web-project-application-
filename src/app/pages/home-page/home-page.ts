@@ -13,6 +13,8 @@ export class HomePage implements OnInit, OnDestroy {
   heroBackgroundImage = 'assets/Background/homeHeroBg.png';
   activeShowcaseSlides = [0, 0, 0, 0, 0];
   private autoSlideTimer?: ReturnType<typeof setInterval>;
+  private readonly pausedShowcases = new Set<number>();
+  private prefersReducedMotion = false;
 
   readonly infiniteCarouselImages = [
     {
@@ -139,6 +141,8 @@ export class HomePage implements OnInit, OnDestroy {
   ];
 
   ngOnInit() {
+    this.prefersReducedMotion =
+      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.startAutoSlide();
   }
 
@@ -165,6 +169,10 @@ export class HomePage implements OnInit, OnDestroy {
   }
 
   private startAutoSlide() {
+    if (this.prefersReducedMotion || this.pausedShowcases.size > 0 || this.autoSlideTimer) {
+      return;
+    }
+
     this.autoSlideTimer = setInterval(() => {
       this.showcaseSlides.forEach((_, showcaseIndex) => {
         this.moveShowcaseSlideWithoutReset(showcaseIndex, 1);
@@ -175,6 +183,34 @@ export class HomePage implements OnInit, OnDestroy {
   private stopAutoSlide() {
     if (this.autoSlideTimer) {
       clearInterval(this.autoSlideTimer);
+      this.autoSlideTimer = undefined;
+    }
+  }
+
+  pauseAutoSlide(showcaseIndex: number) {
+    this.pausedShowcases.add(showcaseIndex);
+    this.stopAutoSlide();
+  }
+
+  resumeAutoSlide(showcaseIndex: number) {
+    this.pausedShowcases.delete(showcaseIndex);
+    this.startAutoSlide();
+  }
+
+  onShowcaseMouseleave(event: MouseEvent, showcaseIndex: number) {
+    const showcase = event.currentTarget as HTMLElement;
+    if (!showcase.contains(document.activeElement)) {
+      this.resumeAutoSlide(showcaseIndex);
+    }
+  }
+
+  onShowcaseFocusout(event: FocusEvent, showcaseIndex: number) {
+    const showcase = event.currentTarget as HTMLElement;
+    if (
+      !showcase.contains(event.relatedTarget as Node | null) &&
+      !showcase.matches(':hover')
+    ) {
+      this.resumeAutoSlide(showcaseIndex);
     }
   }
 

@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, HostListener } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-header-app',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './header-app.html',
   styleUrl: './header-app.css',
 })
@@ -18,11 +18,25 @@ export class HeaderApp {
   ) {}
 
   toggleMobileMenu() {
-    this.mobileMenuOpen = !this.mobileMenuOpen;
+    if (this.mobileMenuOpen) {
+      this.closeMobileMenu(true);
+      return;
+    }
+    this.mobileMenuOpen = true;
   }
 
-  closeMobileMenu() {
+  closeMobileMenu(restoreFocus = false) {
     this.mobileMenuOpen = false;
+    if (restoreFocus) {
+      document.querySelector<HTMLButtonElement>('.mobile-toggle')?.focus();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.mobileMenuOpen) {
+      this.closeMobileMenu(true);
+    }
   }
 
   logout() {

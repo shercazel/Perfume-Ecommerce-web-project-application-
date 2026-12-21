@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './admin-dashboard.html',
   styleUrl: './admin-dashboard.css',
 })
@@ -35,6 +36,7 @@ export class AdminDashboard {
   ];
 
   orderFilters = ['All', 'Pending', 'Shipped', 'Delivered'];
+  activeOrderFilter = 'All';
 
   orders: {
     id: string;
@@ -45,6 +47,16 @@ export class AdminDashboard {
   }[] = [];
 
   topProducts: { rank: number; name: string; sales: string }[] = [];
+
+  get filteredOrders() {
+    return this.activeOrderFilter === 'All'
+      ? this.orders
+      : this.orders.filter((order) => order.status.toLowerCase() === this.activeOrderFilter.toLowerCase());
+  }
+
+  selectOrderFilter(filter: string) {
+    this.activeOrderFilter = filter;
+  }
 
   salesPoints = [0, 0, 0, 0, 0, 0, 0, 0];
   trendBars = [0, 0, 0, 0, 0];

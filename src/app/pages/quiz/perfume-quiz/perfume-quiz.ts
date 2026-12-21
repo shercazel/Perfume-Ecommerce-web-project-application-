@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CartProductItem, CartService } from '../../../services/cart-service';
 
@@ -30,11 +30,46 @@ type RankedRecommendation = CartProductItem & {
   templateUrl: './perfume-quiz.html',
   styleUrl: './perfume-quiz.css',
 })
-export class PerfumeQuiz {
+export class PerfumeQuiz implements AfterViewInit {
+  @ViewChild('quizCloseButton') private quizCloseButton?: ElementRef<HTMLButtonElement>;
+
   constructor(
     private readonly cartService: CartService,
     private readonly router: Router
   ) {}
+
+  ngAfterViewInit() {
+    this.quizCloseButton?.nativeElement.focus();
+  }
+
+  trapFocus(event: KeyboardEvent) {
+    if (event.key !== 'Tab') {
+      return;
+    }
+
+    const dialog = event.currentTarget as HTMLElement;
+    const focusable = Array.from(
+      dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+
+    if (focusable.length === 0) {
+      event.preventDefault();
+      dialog.focus();
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   qContent: QuizQuestion[] = [
     {

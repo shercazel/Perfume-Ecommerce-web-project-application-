@@ -8,23 +8,25 @@
         </div>
 
         <div class="navbar-main">
-            <div routerLink="/" class="brand-group">
-                <div class="brand-logo">Logo</div>
+            <a routerLink="/" class="brand-group" aria-label="Votrescent home">
+                <div class="brand-logo" aria-hidden="true">Logo</div>
                 <div class="brand-text">
                     <span class="brand-title">Votrescent</span>
                 </div>
-            </div>
+            </a>
 
-            <button class="mobile-toggle" type="button" aria-label="Open menu" (click)="toggleMobileMenu()">
+            <button class="mobile-toggle" type="button" [attr.aria-expanded]="mobileMenuOpen"
+                aria-controls="mobile-navigation" [attr.aria-label]="mobileMenuOpen ? 'Close menu' : 'Open menu'"
+                (click)="toggleMobileMenu()">
                 <i class="fa-solid fa-bars" aria-hidden="true"></i>
                 <span>Menu</span>
             </button>
 
             <ul class="nav-links">
-                <li><a routerLink="">Home</a></li>
-                <li><a routerLink="/quiz">Find Your Perfume</a></li>
-                <li><a routerLink="/collection">Collection</a></li>
-                <li><a routerLink="/about">About</a></li>
+                <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+                <li><a routerLink="/quiz" routerLinkActive="active">Find Your Perfume</a></li>
+                <li><a routerLink="/collection" routerLinkActive="active">Collection</a></li>
+                <li><a routerLink="/about" routerLinkActive="active">About</a></li>
             </ul>
 
             <div class="action-group desktop-actions">
@@ -52,7 +54,8 @@
 
 
         <!-- for open the mobile menu -->
-        <div class="mobile-drawer" [class.open]="mobileMenuOpen">
+        <div id="mobile-navigation" class="mobile-drawer" [class.open]="mobileMenuOpen"
+            [attr.aria-hidden]="!mobileMenuOpen">
             <div class="drawer-header">
                 <span>Menu</span>
                 <button class="drawer-close" type="button" aria-label="Close menu" (click)="toggleMobileMenu()">
@@ -61,23 +64,23 @@
             </div>
             <ul class="drawer-links">
                 <li>
-                    <i class="fa-solid fa-house"></i>
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
                     <a routerLink="/" (click)="closeMobileMenu()">Home</a>
                 </li>
                 <li>
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                     <a routerLink="/quiz" (click)="closeMobileMenu()">Find Your Perfume</a>
                 </li>
                 <li>
-                    <i class="fa-solid fa-box"></i>
+                    <i class="fa-solid fa-box" aria-hidden="true"></i>
                     <a routerLink="/collection" (click)="closeMobileMenu()">Collection</a>
                 </li>
                 <li>
-                    <i class="fa-solid fa-tag"></i>
+                    <i class="fa-solid fa-tag" aria-hidden="true"></i>
                     <a routerLink="/collection/brandCollection" (click)="closeMobileMenu()">Brand</a>
                 </li>
                 <li>
-                    <i class="fa-solid fa-info-circle"></i>
+                    <i class="fa-solid fa-info-circle" aria-hidden="true"></i>
                     <a routerLink="/about" (click)="closeMobileMenu()">About</a>
                 </li>
             </ul>

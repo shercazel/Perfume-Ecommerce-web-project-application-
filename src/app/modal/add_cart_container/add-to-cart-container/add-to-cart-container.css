@@ -4,10 +4,9 @@
     top: 115px;
     right: 0%;
     height: auto;
-    width: 400px;
+    width: min(400px, calc(100% - 2rem));
     background-color: rgba(255, 0, 247, 0.041);
     border: 1px solid #fea1d777;
-    z-index: 9999;
     backdrop-filter: blur(30px);
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
@@ -171,10 +170,8 @@ div.cartbox:nth-child(3) button:nth-child(1) {
     justify-content: center;
 }
 
-@media (max-width: 520px) {
+@media (min-width: 768px) {
     .addTocart {
-        left: 1rem;
-        right: 1rem;
-        width: auto;
+        width: min(400px, 100%);
     }
 }

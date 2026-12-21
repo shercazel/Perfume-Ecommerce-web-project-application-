@@ -8,7 +8,7 @@
     flex-direction: column;
     align-items: center;
 
-    padding-top: 100px;
+    padding-top: 7.5rem;
 
     background:
         radial-gradient(circle at 78% 22%,
@@ -181,7 +181,9 @@
 }
 
 .text-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 
     margin-top: 24px;
 
@@ -306,7 +308,7 @@
    DESKTOP
 ========================= */
 
-@media (min-width: 1078px) {
+@media (min-width: 1024px) {
 
     .about-top-grid {
         grid-template-columns: 1fr 1fr;

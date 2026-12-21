@@ -7,7 +7,7 @@
             #260A3C 100%);
     color: var(--c2-color);
     padding: 5rem 8%;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-ui);
 }
 
 .footer-container {
@@ -22,7 +22,7 @@
 /* LEFT */
 .footer-brand {
     flex: 1;
-    min-width: 320px;
+    min-width: 0;
     max-width: 500px;
 }
 
@@ -47,7 +47,7 @@
     line-height: 1.2;
     margin-bottom: 1.5rem;
     color: var(--c2-color);
-    font-family: var(--fon-playfairDply);
+    font-family: var(--font-display);
     font-weight: 600;
 }
 
@@ -64,7 +64,7 @@
     flex-wrap: wrap;
 }
 
-.footer-buttons button {
+.footer-buttons a {
     position: relative;
     padding: 1rem 1.8rem;
     border-radius: 7px;
@@ -77,6 +77,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    min-height: 44px;
+    text-decoration: none;
 }
 
 .btn-text {
@@ -93,11 +95,11 @@
 .collection-btn {
     background-color: #12092E;
     color: var(--c2-color);
-    border: 1px solid var(--c2-color) !important;
+    border: 1px solid var(--c2-color);
 }
 
 /* HOVER */
-.footer-buttons button:hover {
+.footer-buttons a:hover {
     transform: translateY(-4px);
 }
 
@@ -116,7 +118,7 @@
     transition: .3s ease;
 }
 
-.footer-buttons button:hover i {
+.footer-buttons a:hover i {
     transform: translateX(4px);
 }
 
@@ -140,6 +142,9 @@
 }
 
 .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     text-decoration: none;
     color: var(--c4-color);
     transition: 0.3s;
@@ -182,11 +187,7 @@
 }
 
 /* RESPONSIVE — min-width (mobile-first) */
-@media (min-width: 501px) {
-    /* styles that were in max-width: 500px go here as resets if needed */
-}
-
-@media (min-width: 901px) {
+@media (min-width: 768px) {
     .footer-container {
         flex-direction: row;
     }
@@ -204,7 +205,7 @@
     }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
     .footer {
         justify-content: center;
         align-items: center;
@@ -215,4 +216,11 @@
     .footer-bottom{
         justify-content: center;
     }
+}
+
+.footer-links span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--c4-color);
 }

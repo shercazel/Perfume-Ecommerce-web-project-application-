@@ -1,21 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Delius&family=Geist:wght@100..900&family=Meddon&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-
-}
-
-body {
-    width: 100%;
-    height: auto;
-    font-family: "Poppins", sans-serif;
-    font-optical-sizing: auto;
-    font-style: normal;
-    background-color:var(--c5-color);
-
-}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap');
 
 :root {
     --main-color: #FFFFFF;
@@ -24,8 +7,168 @@ body {
     --c3-color: #0B0626;
     --c4-color: #FEA1D7;
     --c5-color: #12092E;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-ui: 'Poppins', Arial, sans-serif;
+    --font-fam1: var(--font-ui);
+    --fon-playfairDply: var(--font-display);
+    --content-width: 1200px;
+    --section-space: clamp(3rem, 7vw, 6rem);
+}
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
-    --font-fam1: 'Poppins', sans-serif;
-    --fon-playfairDply: "Playfair Display", serif;
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--main-color);
+    background-color: var(--c5-color);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.65;
+    font-optical-sizing: auto;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+p {
+    max-width: 75ch;
+}
+
+h1,
+h2,
+h3,
+h4,
+.hero-heading,
+.section-title,
+.cta-title,
+.footer-brand h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+h1 { font-size: clamp(2rem, 8vw, 3rem); }
+h2 { font-size: clamp(1.65rem, 6vw, 2.35rem); }
+h3 { font-size: clamp(1.25rem, 4vw, 1.6rem); }
+h4 { font-size: clamp(1.05rem, 3vw, 1.25rem); }
+
+button,
+input,
+select,
+textarea,
+optgroup {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+input,
+select,
+textarea {
+    min-height: 44px;
+    font-size: 1rem;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+    min-width: 0;
+    min-height: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+a {
+    text-underline-offset: 0.2em;
+}
+
+:where(a, button, input, select, textarea, [role='button'], [tabindex]):focus-visible {
+    outline: 3px solid var(--c2-color);
+    outline-offset: 3px;
+}
+
+:where(a, button, [role='button']):active {
+    filter: brightness(0.92);
+}
+
+button:not(:disabled):hover {
+    filter: brightness(1.06);
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+button:disabled {
+    filter: saturate(0.65);
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+    border-color: #ff8a9b;
+    box-shadow: 0 0 0 3px rgba(255, 138, 155, 0.16);
+}
+
+::selection {
+    color: var(--c3-color);
+    background: var(--c2-color);
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+@media (min-width: 768px) {
+    :root { --section-space: 5rem; }
+}
+
+@media (min-width: 1024px) {
+    :root { --section-space: 6rem; }
+}
+
+@media (min-width: 1280px) {
+    :root { --content-width: 1200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    :root:root:root *,
+    :root:root:root *::before,
+    :root:root:root *::after {
+        animation: none;
+        transition: none;
+    }
 }

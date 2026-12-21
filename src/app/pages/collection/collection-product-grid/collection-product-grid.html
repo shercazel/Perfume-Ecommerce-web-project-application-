@@ -4,7 +4,7 @@
     <div class="product-grid">
         <div class="card" *ngFor="let product of paginatedProducts">
             <span class="badge">{{product.discountRate ?? 0 | percent}} OFF</span>
-            <span class="heart"><i class="fa-solid fa-heart"></i></span>
+            <span class="heart" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
 
             <div class="img-box">
                 <img [src]="product.imagePath" [alt]="product.perfName">
@@ -19,24 +19,26 @@
                     <span class="old">{{product.originalPrice | currency: 'PHP'}}</span>
                 </div>
                 <button class="cart-btn" type="button" (click)="addToCart(product)">
-                    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Add to Cart
                 </button>
             </div>
         </div>
     </div>
 
     <div class="pagination">
-        <button type="button" [disabled]="currentPage === 1" (click)="previousPage()">&lsaquo;</button>
+        <button type="button" aria-label="Previous page" [disabled]="currentPage === 1" (click)="previousPage()">&lsaquo;</button>
 
         <button
             *ngFor="let page of pages"
             type="button"
             [class.active]="page === currentPage"
+            [attr.aria-label]="'Go to page ' + page"
+            [attr.aria-current]="page === currentPage ? 'page' : null"
             (click)="goToPage(page)"
         >
             {{ page }}
         </button>
 
-        <button type="button" [disabled]="currentPage === totalPages" (click)="nextPage()">&rsaquo;</button>
+        <button type="button" aria-label="Next page" [disabled]="currentPage === totalPages" (click)="nextPage()">&rsaquo;</button>
     </div>
 </section>

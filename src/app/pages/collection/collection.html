@@ -16,14 +16,16 @@
 
             @if (category.path === '/collection') {
             <a [routerLink]="category.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
-                (click)="toggleDrawer($event)">
+                (click)="toggleDrawer($event)" [attr.aria-expanded]="isDrawerOpen">
                 <span>Categories</span>
                 <i class="fa-solid fa-angles-right" aria-hidden="true"></i>
             </a>
             }
 
             @if (category.path !== '/collection') {
-            <a [routerLink]="category.path" routerLinkActive="active">
+            <a [routerLink]="category.path" routerLinkActive="active"
+                [attr.tabindex]="isDrawerOpen ? 0 : -1" [attr.aria-hidden]="!isDrawerOpen"
+                (click)="closeDrawer()">
                 <i class="fa-solid fa-circle" aria-hidden="true"></i>
                 <span>{{ category.label }}</span>
             </a>

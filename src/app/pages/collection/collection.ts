@@ -57,6 +57,7 @@ image = '/public/assets/images/carouselImage/honeyPerf.svg.png'
   @HostListener('document:keydown.escape')
   onEscape(): void {
     this.closeDrawer();
+    document.querySelector<HTMLElement>('.category-drawer-control a:first-child')?.focus();
   }
 
   @HostListener('document:click', ['$event'])

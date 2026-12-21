@@ -1,6 +1,7 @@
-<div class="question-container">
+<div class="question-container" role="dialog" aria-modal="true" [attr.aria-labelledby]="showResult ? 'quiz-result-title' : 'quiz-question-title'"
+    tabindex="-1" (keydown)="trapFocus($event)">
     <button
-        class="close-quiz-btn"
+        #quizCloseButton class="close-quiz-btn"
         type="button"
         aria-label="Close quiz"
         (click)="closeQuiz()"
@@ -13,13 +14,15 @@
         {{ currentQuestion.questionNumber }}
     </p>
 
-    <h1 class="question-title">
+    <h1 id="quiz-question-title" class="question-title">
         {{ currentQuestion.questionTitle }}
     </h1>
 
-    <div class="quiz-progress">
+    <div class="quiz-progress" role="progressbar" aria-label="Quiz progress"
+        [attr.aria-valuemin]="1" [attr.aria-valuemax]="qContent.length"
+        [attr.aria-valuenow]="currentQuestionIndex + 1">
         @for (question of qContent; track question.questionNumber; let index = $index) {
-        <span [class.active]="index <= currentQuestionIndex"></span>
+        <span aria-hidden="true" [class.active]="index <= currentQuestionIndex"></span>
         }
     </div>
 
@@ -29,6 +32,7 @@
             class="choice-card"
             type="button"
             [class.selected]="selectedChoice === choiceIndex"
+            [attr.aria-pressed]="selectedChoice === choiceIndex"
             (click)="selectChoice(choiceIndex)"
         >
             <img [src]="choice.choiceImage" [alt]="choice.choiceText">
@@ -67,7 +71,7 @@
     <div class="result-container">
         <p class="question-number">YOUR SCENT MATCH</p>
 
-        <h1 class="question-title">
+        <h1 id="quiz-result-title" class="question-title">
             {{ dominantRecommendation.perfName }}
         </h1>
 

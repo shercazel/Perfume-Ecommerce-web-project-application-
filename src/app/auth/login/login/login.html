@@ -4,13 +4,13 @@
     <!-- LEFT SIDE -->
     <div class="left-panel">
 
-      <div class="decor decor-top"></div>
+              <div class="decor decor-top" aria-hidden="true"></div>
       <div class="decor decor-circle"></div>
       <div class="decor decor-small"></div>
 
       <div class="left-content">
         <h1>VOTRESCENT <br> start here</h1>
-        <p>Create an account to explore out collection</p>
+        <p>Sign in to explore our collection</p>
       </div>
       <div class="bottom-circle"></div>
     </div>
@@ -29,8 +29,9 @@
         <form (ngSubmit)="login()">
 
           <div class="input-group">
-            <label>Username or Email</label>
+            <label for="login-email">Username or Email</label>
             <input
+              id="login-email"
               type="text"
               name="email"
               placeholder="Enter your username or email"
@@ -40,8 +41,9 @@
           </div>
 
           <div class="input-group">
-            <label>Password</label>
+            <label for="login-password">Password</label>
             <input
+              id="login-password"
               type="password"
               name="password"
               placeholder="Enter your password"
@@ -51,12 +53,12 @@
           </div>
 
           @if (errorMessage) {
-          <p class="form-error">{{ errorMessage }}</p>
+          <p class="form-error" role="alert" aria-live="polite">{{ errorMessage }}</p>
           }
 
           <div class="options">
             <label>
-              <input type="checkbox">
+              <input id="remember-me" type="checkbox">
               Remember me
             </label>
 

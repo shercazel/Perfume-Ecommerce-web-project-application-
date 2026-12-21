@@ -39,8 +39,9 @@
           <div class="input-grid">
 
             <div class="input-group">
-              <label>First Name</label>
+              <label for="signup-first-name">First Name</label>
               <input
+                id="signup-first-name"
                 type="text"
                 name="firstName"
                 placeholder="Enter first name"
@@ -50,8 +51,9 @@
             </div>
 
             <div class="input-group">
-              <label>Last Name</label>
+              <label for="signup-last-name">Last Name</label>
               <input
+                id="signup-last-name"
                 type="text"
                 name="lastName"
                 placeholder="Enter last name"
@@ -63,8 +65,9 @@
           </div>
 
           <div class="input-group">
-            <label>Email Address</label>
+            <label for="signup-email">Email Address</label>
             <input
+              id="signup-email"
               type="email"
               name="email"
               placeholder="Enter your email"
@@ -75,8 +78,9 @@
 
           <div class="input-grid">
             <div class="input-group">
-              <label>Password</label>
+              <label for="signup-password">Password</label>
               <input
+                id="signup-password"
                 type="password"
                 name="password"
                 placeholder="Create password"
@@ -86,8 +90,9 @@
             </div>
 
             <div class="input-group">
-              <label>Confirm Password</label>
+              <label for="signup-confirm-password">Confirm Password</label>
               <input
+                id="signup-confirm-password"
                 type="password"
                 name="confirmPassword"
                 placeholder="Confirm password"
@@ -98,7 +103,7 @@
           </div>
 
           @if (errorMessage) {
-          <p class="form-error">{{ errorMessage }}</p>
+          <p class="form-error" role="alert" aria-live="polite">{{ errorMessage }}</p>
           }
 
           <button type="submit" [disabled]="isLoading">

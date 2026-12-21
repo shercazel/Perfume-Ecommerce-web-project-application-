@@ -3,11 +3,11 @@
 
         <div class="hero-container">
             <div class="hero-content">
-                <div routerLink="/quiz" id="hero-badgde-container" class="hero-badge">
+                <a routerLink="/quiz" id="hero-badgde-container" class="hero-badge" aria-label="Take the scent finder quiz">
                     <span class="badge1">Find your Taste</span>
                     <span class="badge2">Take the scent finder </span>
                     <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </div>
+                </a>
 
                 <h1 class="hero-heading">DISCOVER YOUR
                     <span>SIGNATURE SCENT</span>
@@ -18,23 +18,16 @@
                     for confidence, style, and sophistication.
                  </p>
                 <div class="hero-buttons">
-                    <button class="btn-primary">
+                    <a routerLink="/collection" class="btn-primary">
                         <span class="heroBtnA">SHOP NOW
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </span>
-                        <span class="heroBtnB">SHOP NOW
-                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </span>
-                    </button>
-                    <button class="btn-secondary">
+                    </a>
+                    <a routerLink="/collection" class="btn-secondary">
                         <span class="heroBtnA">EXPLORE COLLECTION
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </span>
-                        <span class="heroBtnB">EXPLORE COLLECTION
-                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </span>
-
-                    </button>
+                    </a>
                 </div>
             </div>
 
@@ -64,19 +57,21 @@
     <section id="product-showcase" aria-label="Collections Showcase">
         <div id="showcase-container">
             @for (showcase of showcaseSlides; track $index; let showcaseIndex = $index) {
-            <div class="showcase">
+            <div class="showcase" role="region" [attr.aria-label]="'Product carousel ' + (showcaseIndex + 1)"
+                (mouseenter)="pauseAutoSlide(showcaseIndex)" (mouseleave)="onShowcaseMouseleave($event, showcaseIndex)"
+                (focusin)="pauseAutoSlide(showcaseIndex)" (focusout)="onShowcaseFocusout($event, showcaseIndex)">
                 @if (showcase.length > 1) {
                 <button
                     class="slider-control prev-control"
                     type="button"
-                    aria-label="Previous slide"
+                    [attr.aria-label]="'Previous slide in carousel ' + (showcaseIndex + 1)"
                     (click)="moveShowcaseSlide(showcaseIndex, -1)"
                 >
                     <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                 </button>
                 }
 
-                <div class="carousel-track" [style.transform]="getShowcaseTransform(showcaseIndex)">
+                <div class="carousel-track" aria-live="off" [style.transform]="getShowcaseTransform(showcaseIndex)">
                     @for (slide of showcase; track slide.image) {
                     <div class="card">
                         <img [src]="slide.image" [alt]="slide.alt">
@@ -88,7 +83,7 @@
                 <button
                     class="slider-control next-control"
                     type="button"
-                    aria-label="Next slide"
+                    [attr.aria-label]="'Next slide in carousel ' + (showcaseIndex + 1)"
                     (click)="moveShowcaseSlide(showcaseIndex, 1)"
                 >
                     <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
@@ -96,13 +91,14 @@
                 }
 
                 @if (showcase.length > 1) {
-                <div class="dots" aria-label="Slide navigation">
+                <div class="dots" role="group" aria-label="Slide navigation">
                     @for (slide of showcase; track slide.image; let slideIndex = $index) {
                     <button
                         class="dot"
                         type="button"
                         [class.active]="activeShowcaseSlides[showcaseIndex] === slideIndex"
                         [attr.aria-label]="'Go to slide ' + (slideIndex + 1)"
+                        [attr.aria-pressed]="activeShowcaseSlides[showcaseIndex] === slideIndex"
                         (click)="setShowcaseSlide(showcaseIndex, slideIndex)"
                     ></button>
                     }

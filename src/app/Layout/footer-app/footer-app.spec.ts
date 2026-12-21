@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { FooterApp } from './footer-app';
 
@@ -8,7 +9,8 @@ describe('FooterApp', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FooterApp]
+      imports: [FooterApp],
+      providers: [provideRouter([])],
     })
     .compileComponents();
 

@@ -48,7 +48,7 @@
         </div>
 
         @if (message) {
-        <p class="account-message">{{message}}</p>
+        <p class="account-message" role="status" aria-live="polite">{{message}}</p>
         }
 
         <div class="account-actions">
@@ -139,7 +139,7 @@
             </div>
 
             @if (message) {
-            <p class="account-message">{{message}}</p>
+            <p class="account-message" role="status" aria-live="polite">{{message}}</p>
             }
 
             <div class="account-actions">

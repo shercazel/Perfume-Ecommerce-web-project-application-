@@ -11,8 +11,8 @@
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -40%);
-    z-index: 600;
+    transform: translate(-50%, -50%);
+    z-index: 1200;
 
     padding: clamp(0.9rem, 2.5vw, 1.2rem);
     border-radius: 14px;
@@ -46,8 +46,8 @@
     position: sticky;
     top: 0;
     float: right;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     margin: -0.25rem -0.25rem 0.25rem 0.75rem;
     border: 1px solid rgba(255, 127, 232, 0.28);
     border-radius: 50%;
@@ -334,7 +334,7 @@
     display: inline-block;
     padding: 0.3rem 0.7rem;
 
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 1px;
 
     color: #ff7fe8;
@@ -434,7 +434,7 @@
    TABLET
 ========================= */
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
 
     .question-container {
         width: min(640px, 88vw);
@@ -464,7 +464,7 @@
     }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
 
     .alternative-results {
         grid-template-columns: repeat(3, 1fr);
@@ -477,7 +477,7 @@
 
 @media (min-width: 1280px) {
     .question-container {
-        transform: translate(10%, -40%);
+        transform: translate(-50%, -50%);
     }
 
 }

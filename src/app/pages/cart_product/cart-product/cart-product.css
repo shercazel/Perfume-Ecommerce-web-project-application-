@@ -48,6 +48,7 @@
     color: rgba(255, 255, 255, 0.82);
     cursor: pointer;
     display: flex;
+    min-height: 44px;
     gap: 0.65rem;
     margin-bottom: 1.2rem;
 }
@@ -93,12 +94,12 @@ select::-webkit-scrollbar {
     border-radius: 999px;
     cursor: pointer;
     display: grid;
-    height: 38px;
+    height: 44px;
     left: 0.7rem;
     place-items: center;
     position: absolute;
     top: 0.7rem;
-    width: 38px;
+    width: 44px;
     z-index: 1;
 }
 
@@ -195,6 +196,8 @@ select::-webkit-scrollbar {
     cursor: pointer;
 
     font-size: 1rem;
+    min-width: 44px;
+    min-height: 44px;
 }
 
 .qty-btn:disabled {
@@ -314,7 +317,6 @@ select::-webkit-scrollbar {
     border-radius: 10px;
     color: white;
     font: inherit;
-    outline: none;
     padding: 0.8rem 0.9rem;
 }
 
@@ -340,7 +342,7 @@ select::-webkit-scrollbar {
 
 .field-error {
     color: #fecaca;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     line-height: 1.45;
 }
 
@@ -351,17 +353,19 @@ select::-webkit-scrollbar {
     margin-top: 0.5rem;
 }
 
-.payment-option {
+.checkout-form label.payment-option {
     align-items: center;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 10px;
-    flex-direction: row !important;
-    gap: 0.65rem !important;
+    flex-direction: row;
+    gap: 0.65rem;
     padding: 0.75rem;
 }
 
-.payment-option input {
-    width: auto;
+.checkout-form label.payment-option input {
+    min-width: 24px;
+    min-height: 24px;
+    width: 24px;
 }
 
 .payment-option.disabled {
@@ -389,6 +393,8 @@ select::-webkit-scrollbar {
     display: flex;
     gap: 1rem;
     justify-content: space-between;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .checkout-item-row span:last-child {
@@ -495,7 +501,7 @@ select::-webkit-scrollbar {
 }
 
 
-@media screen and (min-width: 1440px) {
+@media screen and (min-width: 1280px) {
 
     .cart-page {
         padding: 3rem;

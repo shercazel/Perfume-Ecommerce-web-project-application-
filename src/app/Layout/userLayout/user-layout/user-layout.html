@@ -1,4 +1,8 @@
-<app-header-app ngIf="!isAuthPage()"></app-header-app>
+@if (!isAuthPage()) {
+<app-header-app></app-header-app>
+}
 <router-outlet></router-outlet>
 <app-add-to-cart-container></app-add-to-cart-container>
-<app-footer-app ndIf="!isAuthPage()"></app-footer-app>
+@if (!isAuthPage()) {
+<app-footer-app></app-footer-app>
+}

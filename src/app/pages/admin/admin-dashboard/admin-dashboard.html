@@ -15,12 +15,13 @@
   <article class="panel orders-panel">
     <div class="panel-header">
       <h3>Orders Overview</h3>
-      <button type="button">View All Orders</button>
+      <a class="panel-action" routerLink="/admin/orders">View All Orders</a>
     </div>
 
     <div class="filter-row">
       @for (filter of orderFilters; track filter) {
-      <button type="button" [class.active]="filter === 'All'">{{ filter }}</button>
+      <button type="button" [class.active]="filter === activeOrderFilter"
+        [attr.aria-pressed]="filter === activeOrderFilter" (click)="selectOrderFilter(filter)">{{ filter }}</button>
       }
     </div>
 
@@ -37,7 +38,7 @@
           </tr>
         </thead>
         <tbody>
-          @if (orders.length === 0) {
+          @if (filteredOrders.length === 0) {
           <tr>
             <td colspan="6" class="empty-cell">
               No orders yet. New customer orders will appear here.
@@ -45,7 +46,7 @@
           </tr>
           }
 
-          @for (order of orders; track order.id) {
+          @for (order of filteredOrders; track order.id) {
           <tr>
             <td>{{ order.id }}</td>
             <td>{{ order.customer }}</td>
@@ -57,9 +58,9 @@
             <td>{{ order.total }}</td>
             <td>{{ order.date }}</td>
             <td>
-              <button class="icon-btn" type="button">
+              <a class="icon-btn" routerLink="/admin/orders" aria-label="View orders">
                 <i class="fa-regular fa-eye" aria-hidden="true"></i>
-              </button>
+              </a>
             </td>
           </tr>
           }
@@ -71,7 +72,7 @@
   <article class="panel sales-panel">
     <div class="panel-header">
       <h3>Sales Overview</h3>
-      <button type="button">This Month <i class="fa-solid fa-chevron-down"></i></button>
+      <span class="panel-period">This Month</span>
     </div>
 
     <div class="line-chart">
@@ -92,7 +93,7 @@
   <article class="panel products-panel">
     <div class="panel-header">
       <h3>Top Performing Products</h3>
-      <button type="button">View All</button>
+      <a class="panel-action" routerLink="/admin/products">View All</a>
     </div>
 
     <div class="product-list">
@@ -116,7 +117,7 @@
   <article class="panel trends-panel">
     <div class="panel-header">
       <h3>User Registration Trends</h3>
-      <button type="button">This Month <i class="fa-solid fa-chevron-down"></i></button>
+      <span class="panel-period">This Month</span>
     </div>
 
     <div class="bar-chart">

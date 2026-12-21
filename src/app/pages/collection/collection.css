@@ -32,7 +32,8 @@
             #320022 100%);
     box-sizing: border-box;
     display: flex;
-    height: 80svh;
+    min-height: 32rem;
+    height: auto;
     overflow: hidden;
     padding: clamp(1.5rem, 5vw, 5rem);
     width: 100%;
@@ -93,10 +94,12 @@
 .category-drawer-control {
     align-items: flex-start;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
     flex-direction: column;
     gap: 0;
-    max-width: auto;
+    max-width: 100%;
+    min-height: 56px;
+    height: 56px;
     overflow: hidden;
     /* itago ang mga links */
     padding: 0;
@@ -107,6 +110,7 @@
 
 /* Bukas — palawakin */
 .category-drawer-control.open {
+    height: auto;
     width: 100%;
     gap: 0.1rem;
     padding: 0 1rem 0 0rem;
@@ -121,8 +125,7 @@
 
     grid-row-start: 1;
     grid-row-end: 2;
-    grid-column-start: 1;
-    grid-column-end: 3;
+    grid-column: 1 / -1;
 
     background: linear-gradient(90deg, #ff59d2, #cc54bc);
     color: #140024;
@@ -172,7 +175,8 @@
     text-decoration: none;
     transform: translateX(-10px);
     transition: opacity 0.3s ease, transform 0.3s ease;
-    white-space: nowrap;
+    white-space: normal;
+    max-width: 100%;
 }
 
 /* Bukas — ipakita ang links */
@@ -224,7 +228,7 @@
 .category-drawer-control a:hover,
 .category-drawer-control a.active {
     color: #ff7bd7;
-    transform: translateY(-1px);
+    transform: translateX(0) translateY(-1px);
 }
 
 .category-drawer-control a:first-child:hover,
@@ -233,7 +237,7 @@
     transform: none;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 768px) {
 
     .category-drawer-control {
         grid-template-columns: 1fr 1fr 1fr;
@@ -262,7 +266,7 @@
         align-items: flex-start;
         width: min(1120px, calc(100% - 4rem));
         padding: 0;
-        margin-left: 50px;
+        margin: 0 auto;
         transform: none;
     }
 
@@ -329,7 +333,6 @@
         width: 100%;
         display: flex;
         justify-content: center;
-        ;
     }
 
     .category-drawer-control {

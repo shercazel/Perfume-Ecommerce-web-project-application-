@@ -64,6 +64,7 @@
                         <button
                             class="qty-btn"
                             type="button"
+                            [attr.aria-label]="'Remove ' + item.perfName + ' from cart'"
                             [disabled]="isCartLocked"
                             (click)="cartService.removeItem(item.id)"
                         >
@@ -72,6 +73,7 @@
                         <button
                             class="qty-btn"
                             type="button"
+                            [attr.aria-label]="'Decrease ' + item.perfName + ' quantity'"
                             [disabled]="item.quantity === 1 || isCartLocked"
                             (click)="decreaseQuantity(item)"
                         >
@@ -81,6 +83,7 @@
                         <button
                             class="qty-btn"
                             type="button"
+                            [attr.aria-label]="'Increase ' + item.perfName + ' quantity'"
                             [disabled]="isCartLocked"
                             (click)="cartService.increaseQuantity(item.id)"
                         >
@@ -129,7 +132,7 @@
                     <span>{{selectedTotal | currency: 'PHP'}}</span>
                 </div>
 
-                <p class="checkout-message" *ngIf="checkoutMessage">
+                <p class="checkout-message" role="status" aria-live="polite" *ngIf="checkoutMessage">
                     {{checkoutMessage}}
                 </p>
 
@@ -147,19 +150,23 @@
                 <label>
                     Full Name
                     <input
+                        id="checkout-name"
                         type="text"
                         name="name"
                         [(ngModel)]="customer.name"
                         placeholder="Juan Dela Cruz Jr."
                         maxlength="80"
                         autocomplete="name"
+                        [attr.aria-invalid]="checkoutErrors.name ? 'true' : null"
+                        [attr.aria-describedby]="checkoutErrors.name ? 'checkout-name-error' : null"
                     >
-                    <span class="field-error" *ngIf="checkoutErrors.name">{{checkoutErrors.name}}</span>
+                    <span id="checkout-name-error" class="field-error" *ngIf="checkoutErrors.name" role="alert">{{checkoutErrors.name}}</span>
                 </label>
 
                 <label>
                     Contact Number
                     <input
+                        id="checkout-contact"
                         type="tel"
                         name="contact"
                         [(ngModel)]="customer.contact"
@@ -168,45 +175,54 @@
                         maxlength="13"
                         inputmode="tel"
                         autocomplete="tel"
+                        [attr.aria-invalid]="checkoutErrors.contact ? 'true' : null"
+                        [attr.aria-describedby]="checkoutErrors.contact ? 'checkout-contact-error' : null"
                     >
-                    <span class="field-error" *ngIf="checkoutErrors.contact">{{checkoutErrors.contact}}</span>
+                    <span id="checkout-contact-error" class="field-error" *ngIf="checkoutErrors.contact" role="alert">{{checkoutErrors.contact}}</span>
                 </label>
 
                 <div class="location-grid">
                     <label>
                         Province
-                        <select name="province" [(ngModel)]="customer.province" (ngModelChange)="onProvinceChange()">
+                        <select id="checkout-province" name="province" [(ngModel)]="customer.province" (ngModelChange)="onProvinceChange()"
+                            [attr.aria-invalid]="checkoutErrors.province ? 'true' : null"
+                            [attr.aria-describedby]="checkoutErrors.province ? 'checkout-province-error' : null">
                             <option value="">Select province</option>
                             <option *ngFor="let province of provinceOptions" [value]="province.name">
                                 {{province.name}}
                             </option>
                         </select>
-                        <span class="field-error" *ngIf="checkoutErrors.province">{{checkoutErrors.province}}</span>
+                        <span id="checkout-province-error" class="field-error" *ngIf="checkoutErrors.province" role="alert">{{checkoutErrors.province}}</span>
                     </label>
 
                     <label>
                         City
-                        <select name="city" [(ngModel)]="customer.city" [disabled]="!customer.province">
+                        <select id="checkout-city" name="city" [(ngModel)]="customer.city" [disabled]="!customer.province"
+                            [attr.aria-invalid]="checkoutErrors.city ? 'true' : null"
+                            [attr.aria-describedby]="checkoutErrors.city ? 'checkout-city-error' : null">
                             <option value="">Select city</option>
                             <option *ngFor="let city of cityOptions" [value]="city">
                                 {{city}}
                             </option>
                         </select>
-                        <span class="field-error" *ngIf="checkoutErrors.city">{{checkoutErrors.city}}</span>
+                        <span id="checkout-city-error" class="field-error" *ngIf="checkoutErrors.city" role="alert">{{checkoutErrors.city}}</span>
                     </label>
                 </div>
 
                 <label>
                     Street / Barangay Address
                     <textarea
+                        id="checkout-address"
                         name="address"
                         [(ngModel)]="customer.address"
                         rows="4"
                         placeholder="123 Sampaguita St., Brgy. San Isidro"
                         minlength="10"
                         maxlength="200"
+                        [attr.aria-invalid]="checkoutErrors.address ? 'true' : null"
+                        [attr.aria-describedby]="checkoutErrors.address ? 'checkout-address-error' : null"
                     ></textarea>
-                    <span class="field-error" *ngIf="checkoutErrors.address">{{checkoutErrors.address}}</span>
+                    <span id="checkout-address-error" class="field-error" *ngIf="checkoutErrors.address" role="alert">{{checkoutErrors.address}}</span>
                 </label>
 
                 <div class="payment-options">
@@ -221,7 +237,7 @@
                     </label>
                 </div>
 
-                <p class="checkout-message" *ngIf="checkoutMessage">
+                <p class="checkout-message" role="status" aria-live="polite" *ngIf="checkoutMessage">
                     {{checkoutMessage}}
                 </p>
 
@@ -272,7 +288,7 @@
                     <span>{{selectedTotal | currency: 'PHP'}}</span>
                 </div>
 
-                <p class="checkout-message" *ngIf="checkoutMessage">
+                <p class="checkout-message" role="status" aria-live="polite" *ngIf="checkoutMessage">
                     {{checkoutMessage}}
                 </p>
 

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -13,6 +13,7 @@ import { AuthService } from '../../../services/auth-service';
   styleUrl: './reset-password.css',
 })
 export class ResetPassword {
+  @ViewChild('resetSubmit') private resetSubmit?: ElementRef<HTMLButtonElement>;
   email = '';
   newPassword = '';
   confirmPassword = '';
@@ -56,5 +57,6 @@ export class ResetPassword {
 
   closeConfirmModal() {
     this.showConfirmModal = false;
+    setTimeout(() => this.resetSubmit?.nativeElement.focus());
   }
 }

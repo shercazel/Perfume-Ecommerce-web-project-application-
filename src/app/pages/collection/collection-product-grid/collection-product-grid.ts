@@ -9,7 +9,7 @@ import {
 
 @Component({
   selector: 'app-collection-product-grid',
-  imports: [CurrencyPipe, NgFor, NgIf, PercentPipe],
+  imports: [CurrencyPipe, NgFor, PercentPipe],
   templateUrl: './collection-product-grid.html',
   styleUrl: './collection-product-grid.css',
 })
